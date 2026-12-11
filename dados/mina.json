@@ -1,10 +1,22 @@
 {
- "blocos": {},
+ "blocos": {
+  "0-5": ""
+ },
  "diamantes": 0,
- "issues": [],
- "mineradores": {},
- "minerados": 0,
+ "issues": [
+  1
+ ],
+ "mineradores": {
+  "SergioS0ares": 1
+ },
+ "minerados": 1,
  "mundo": 1,
- "ultimo": null,
+ "ultimo": {
+  "coluna": 5,
+  "item": null,
+  "linha": 0,
+  "login": "SergioS0ares",
+  "mundo": 1
+ },
  "ultimo_diamante": null
 }
