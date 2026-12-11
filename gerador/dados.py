@@ -252,5 +252,6 @@ LINGUAGENS_CAP = ('Quanto de código de cada linguagem existe nos meus repositó
 # repositórios fora da conta de linguagens
 IGNORAR_REPOS = {
     'verificacao-facial',  # tem o ambiente virtual do Python versionado: milhões de linhas que não são minhas
+    USUARIO,  # este repositório: o código do gerador não é projeto, é a máquina do perfil
 }
 IGNORAR_LINGUAGENS = {'PowerShell', 'Batchfile', 'Shell', 'Dockerfile', 'Makefile', 'Procfile'}
