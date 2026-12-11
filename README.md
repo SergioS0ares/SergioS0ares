@@ -1,87 +1,178 @@
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=bd93f9,ff79c6&height=120&section=header"/>
+<!-- Gerado por gerador/gerar.py. Para mudar um texto, edite gerador/dados.py. -->
 
-<div align="center">
-  <a href="https://git.io/typing-svg">
-    <img src="https://readme-typing-svg.herokuapp.com/?color=bd93f9&size=30&center=true&vCenter=true&width=1000&lines=👋+Olá,+eu+sou+o+Sérgio!+/+Hi,+I'm+Sérgio!;Engenheiro+de+Software+%7C+Software+Engineer;Fullstack+Dev+(Java+%2B+Angular);Analista+de+Processos;Criador+de+Mods+para+Minecraft" alt="Typing SVG" />
-  </a>
-</div>
+<p align="center"><img src="img/pt/topo.svg" width="100%" alt="Sérgio Soares, desenvolvedor de software · Java, Angular e Python"></p>
 
+<p align="center">
+<a href="https://www.linkedin.com/in/sergio-soares-eng/"><img src="img/pt/botao-linkedin.svg" height="36" alt="LinkedIn"></a>
+<a href="mailto:sergiosoares0226@gmail.com"><img src="img/pt/botao-email.svg" height="36" alt="E-mail"></a>
+<a href="https://sergios0ares.github.io/meu-portifolio-angular/"><img src="img/pt/botao-portfolio.svg" height="36" alt="Portfólio"></a>
+<a href="https://github.com/SergioS0ares/SergioS0ares/blob/main/README.en.md"><img src="img/pt/botao-idioma.svg" height="36" alt="English"></a>
+</p>
+
+<p align="center"><img src="img/pt/faixa-ficha.svg" width="100%" alt="Ficha do jogador"></p>
+
+<p align="center"><img src="img/pt/ficha.svg" width="220" alt="Ficha do jogador. classe: dev full stack; trabalho: desenvolvedor de software na Corejur; formação: Engenharia de Software · SENAI FATESG · formado"></p>
+
+Oi, eu sou o **Sérgio**. Em 2022 entrei em **Engenharia de Software no SENAI FATESG** e comecei pelo Java: um jogo da velha feito com matriz no primeiro período, depois árvore AVL e padrões de projeto.
+
+Em 2023 entrei como estagiário na **Corejur**, automatizando processos da área jurídica. Lá aprendi a desenhar fluxos em **BPMN**, colocar regras em **DMN** e fazer tudo rodar no **Camunda**, com telas em JSF/PrimeFaces e integrações em Python. Hoje sou **desenvolvedor de software** no mesmo time e também crio ferramentas com IA que deixam o trabalho mais rápido.
+
+Nos projetos integradores da faculdade vieram sistemas de verdade: uma locadora de carros, denúncia de crime ambiental, um e-commerce e entrega de marmita com a rota resolvida como problema do caixeiro-viajante. Fora do expediente continuo criando: cardápio digital, gerador de documentos, gestão de ateliê, uma base multi-inquilino e addons para o Minecraft Bedrock.
+
+<p align="center"><img src="img/pt/faixa-modo.svg" width="100%" alt="Modo de jogo"></p>
+
+Escolha o seu e eu te mostro o que interessa.
+
+<details>
+<summary><b>Sobrevivência</b> · sou recrutador(a) · o essencial</summary>
 <br>
 
-<div align="center">
-  <a href="https://www.linkedin.com/in/sergio-soares-eng/" target="_blank">
-    <img src="https://img.shields.io/badge/-LinkedIn-%230077B5?style=for-the-badge&logo=linkedin&logoColor=white" target="_blank">
-  </a>  
-  <a href="mailto:sergiosoares0226@gmail.com">
-    <img src="https://img.shields.io/badge/-Gmail-%23D14836?style=for-the-badge&logo=gmail&logoColor=white" target="_blank">
-  </a>
-</div>
+#### Agora
+- Desenvolvedor de software na **Corejur** desde set/2023 (entrei como estagiário). Automatizo processos da área jurídica: fluxos em BPMN, regras em DMN no Camunda, código em Java, Groovy e Python e telas em JSF/PrimeFaces.
+- Coloco APIs de IA (OpenAI, Gemini, Claude) no meio do fluxo para ler documentos e tirar trabalho repetitivo das equipes.
 
+#### Fora do trabalho
+- Sistemas completos: **Angular** ou **React** no front, **Spring Boot**, **FastAPI** ou **Node.js** no back, **MongoDB**, **PostgreSQL** ou **MySQL** nos dados.
+- Já integrei várias APIs do Google (login, Calendar, Classroom e Maps), APIs de imagem, envio de e-mail, armazenamento de arquivos e IA que lê documentos.
+
+#### Formação
+- Bacharelado em Engenharia de Software, SENAI FATESG (2022-2025).
+- 3º lugar no 1º Ideathon da FATESG (2024), com IA na otimização de processos industriais.
+
+#### Contato
+- LinkedIn ou e-mail, nos botões lá em cima.
+
+</details>
+
+<details>
+<summary><b>Criativo</b> · sou dev · me mostra código</summary>
 <br>
 
-### 💫 Sobre Mim / About Me
+Os repositórios abertos que valem a leitura, e o que tem de interessante em cada um:
 
-<div align="left">
+- **[Paleta 16 cores](https://github.com/SergioS0ares/camunda-modeler-plugin-16-colors)** · plugin do Camunda Modeler que troca a paleta do pincel do bpmn-js sem mudar o jeito de clicar.
+- **[Jukebox Bedrock](https://github.com/SergioS0ares/bedrock-custom-jukebox)** · addon feito com a Script API do Minecraft: você grava o disco e ele toca na jukebox.
+- **[Alinhave](https://github.com/SergioS0ares/Alinhave)** · Angular e FastAPI preenchendo modelos do Office.
+- **[FinancIA](https://github.com/SergioS0ares/FinancIA)** · o Gemini lê o print do extrato e devolve os gastos já separados.
+- **[Marmita](https://github.com/SergioS0ares/Marmita_Back)** · a rota de entrega é um caixeiro-viajante resolvido pelo vizinho mais próximo, com até 12 marmitas por viagem.
+- **[Este perfil](https://github.com/SergioS0ares/SergioS0ares)** · os desenhos são SVG gerados por um script em Python, e o GitHub Actions atualiza o céu, a atividade e as linguagens.
 
-- 🔭 **Atualmente trabalhando em / Currently working on:**
-  > Automação de processos com **Camunda BPM**: modelagem de fluxos e regras de negócio em **BPMN/DMN**, telas em **JSF/PrimeFaces** e scripts em **Python** para integrações, migrações e relatórios.
+</details>
 
-- 👯 **Busco colaboração em / Looking to collaborate on:**
-  > Projetos inovadores que utilizem **Java (Spring Boot)** e **Angular**, especialmente aqueles focados em regras de negócio complexas.
-
-- 🌱 **Aprendendo agora / Currently learning:**
-  > Aprofundando em **Segurança de Aplicações** (Spring Security/JWT) e integração de **IA Generativa** (Gemini API) em sistemas corporativos.
-
-- ⚡ **Curiosidade / Fun fact:**
-  > Além de codar sistemas complexos, eu crio meus próprios addons e jukeboxes personalizadas no Minecraft nas horas vagas 🎮.
-
-</div>
-
+<details>
+<summary><b>Multijogador</b> · tenho um projeto · vamos construir junto</summary>
 <br>
 
-### 🛠️ Tech Stack & Tools
+Se o seu problema parece com um destes, eu já resolvi algo parecido:
 
-<div align="center">
-  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" />
-  <img src="https://img.shields.io/badge/Spring-6DB33F?style=for-the-badge&logo=spring&logoColor=white" />
-  <img src="https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white" />
-  <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" />
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/Camunda-FC5D0D?style=for-the-badge&logo=camunda&logoColor=white" />
-  <img src="https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white" />
-  <img src="https://img.shields.io/badge/Git-F05033?style=for-the-badge&logo=git&logoColor=white" />
-  <img src="https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white" />
-</div>
+- **Processo que vive em planilha e e-mail** · vira fluxo no Camunda, com etapas, prazos e regras. É o que eu faço todo dia na Corejur.
+- **Documento que alguém preenche na mão** · vira modelo do Office que se preenche sozinho, como no Alinhave.
+- **Dado preso em print ou PDF** · a IA lê e organiza, como no FinancIA.
+- **Negócio pequeno sem sistema** · gestão sob medida, como o Macarola para ateliês ou a planilha que montei para barbearias.
+- **Ideia de addon para o Minecraft Bedrock** · já fiz o da jukebox, com a Script API.
 
+Me chama no LinkedIn contando o problema.
+
+</details>
+
+<p align="center"><img src="img/pt/faixa-projetos.svg" width="100%" alt="Projetos"></p>
+
+<p align="center">
+<img src="img/pt/cartao-tavola.svg" width="264" alt="Tavola: Cardápio digital por QR Code para restaurantes.">
+<a href="https://github.com/SergioS0ares/Alinhave"><img src="img/pt/cartao-alinhave.svg" width="264" alt="Alinhave: Gera documentos prontos a partir de modelos do Office."></a>
+<a href="https://github.com/SergioS0ares/bedrock-custom-jukebox"><img src="img/pt/cartao-jukebox.svg" width="264" alt="Jukebox Bedrock: Addon de Minecraft: grave discos e toque na sua jukebox."></a>
+<img src="img/pt/cartao-macarola.svg" width="264" alt="Macarola: Gestão para ateliês, com IA que ajuda a precificar.">
+<img src="img/pt/cartao-kineo.svg" width="264" alt="Kineo: Base multi-inquilino para montar sistemas de gestão.">
+<img src="img/pt/cartao-lock.svg" width="264" alt="???: Ainda não posso contar.">
+</p>
+
+<p align="center"><img src="img/pt/faixa-faculdade.svg" width="100%" alt="Projetos da faculdade"></p>
+
+Da Engenharia de Software: do primeiro projeto, um jogo da velha, até os projetos integradores (PI), feitos em grupo.
+
+<p align="center">
+<a href="https://github.com/SergioS0ares/Dev-Elha"><img src="img/pt/cartao-velha.svg" width="264" alt="Dev-Elha: Meu primeiro projeto: um jogo da velha em Java, feito com matrizes."></a>
+<img src="img/pt/cartao-carro.svg" width="264" alt="LocaGym: Locadora de carros para desktop: marcas, modelos, categorias e acessórios, com foto de cada carro.">
+<a href="https://github.com/SergioS0ares/AsArveresSomosNozes"><img src="img/pt/cartao-arvore.svg" width="264" alt="Dicionário AVL: Árvore AVL aplicada a um dicionário, em estruturas de dados."></a>
+<img src="img/pt/cartao-pangolim.svg" width="264" alt="Pangolinux: Denúncia de crimes ambientais: cadastro com local e fotos, protocolo e acompanhamento pelos analistas.">
+<a href="https://github.com/SergioS0ares/KarlMarket_Front"><img src="img/pt/cartao-carrinho.svg" width="264" alt="KarlMarket: E-commerce em que tudo é de graça para quem contribui com trabalho."></a>
+<a href="https://github.com/SergioS0ares/Angular---WEB-Controle-Financeiro"><img src="img/pt/cartao-grafico.svg" width="264" alt="Controle financeiro: Lançamentos, metas e relatórios: API em Java e tela em Angular com PrimeNG."></a>
+<a href="https://github.com/SergioS0ares/Marmita_Back"><img src="img/pt/cartao-marmita.svg" width="264" alt="Marmita: Entrega de marmitas com a rota resolvida como caixeiro-viajante: até 12 por viagem, entre 10h e 14h."></a>
+<a href="https://github.com/SergioS0ares/calculadora-financeira-python"><img src="img/pt/cartao-calc.svg" width="264" alt="Calculadora financeira: Valor presente e futuro com juros compostos, para Engenharia Econômica."></a>
+<a href="https://github.com/SergioS0ares/nlp-identificador-habilidades"><img src="img/pt/cartao-lupa.svg" width="264" alt="Identificador de habilidades: NLP que encontra competências num texto, para Tecnologias Emergentes."></a>
+</p>
+
+<p align="center"><img src="img/pt/faixa-aberto.svg" width="100%" alt="Código aberto"></p>
+
+<p align="center">
+<a href="https://github.com/SergioS0ares/camunda-modeler-plugin-16-colors"><img src="img/pt/cartao-paleta.svg" width="264" alt="Paleta 16 cores: Plugin do Camunda Modeler: 16 cores no pincel em vez de 6."></a>
+<a href="https://github.com/SergioS0ares/FinancIA"><img src="img/pt/cartao-moeda.svg" width="264" alt="FinancIA: Lê o print do extrato bancário com Gemini e organiza seus gastos."></a>
+<a href="https://github.com/SergioS0ares/barber-sheet-generator"><img src="img/pt/cartao-tesoura.svg" width="264" alt="Planilha de barbearia: Gera a planilha financeira do mês, com abas por dia e cálculo de lucro."></a>
+<a href="https://github.com/SergioS0ares/verificacao-facial"><img src="img/pt/cartao-rosto.svg" width="264" alt="Verificação facial: Compara dois rostos pela distância entre vetores."></a>
+<a href="https://github.com/SergioS0ares/atividade-tecnologias-emergentes-yolo"><img src="img/pt/cartao-olho.svg" width="264" alt="Contagem com YOLO: Detecta e conta pessoas, cães e gatos em foto e vídeo."></a>
+<a href="https://github.com/SergioS0ares/chatbot-especialista-em-games-gemini"><img src="img/pt/cartao-balao.svg" width="264" alt="Mestre dos Games: Chatbot que só fala de videogame, feito com a API do Gemini."></a>
+</p>
+
+**Mais no baú**
+
+- **Spring e Angular Segurança** · papéis de acesso com Spring Security e guards · [SpringSeguranca](https://github.com/SergioS0ares/SpringSeguranca) · [AngularSeguranca](https://github.com/SergioS0ares/AngularSeguranca)
+- **Padrões de projeto em Java** · Singleton, Adapter, Iterator · [Padroes-de-projeto-java](https://github.com/SergioS0ares/Padroes-de-projeto-java)
+- **MongoDB Atlas com Python** · conexão e análise com Pandas · [mongo-atlas-python](https://github.com/SergioS0ares/mongo-atlas-python)
+- **Aprendizado Angular, TypeScript e JavaScript** · anotações e exemplos · [Aprendizado-angular](https://github.com/SergioS0ares/Aprendizado-angular) · [Aprendizado-typescript](https://github.com/SergioS0ares/Aprendizado-typescript) · [Aprendizado-javascript](https://github.com/SergioS0ares/Aprendizado-javascript)
+
+<p align="center"><img src="img/pt/faixa-inventario.svg" width="100%" alt="Inventário"></p>
+
+Na barra de baixo, o que eu uso todo dia. No baú, tudo o que já usei: linguagens, frameworks, bancos, IA e APIs.
+
+<p align="center"><img src="img/pt/inventario.svg" alt="Inventário com as tecnologias que eu uso"></p>
+
+<details>
+<summary>Ver os nomes dos itens</summary>
 <br>
 
-### 📊 GitHub Analytics
+- **Na mão:** Java, Camunda, PrimeFaces / JSF, Python, Angular, TypeScript, Spring Boot, FastAPI, Git
+- **Linguagens:** JavaScript, Groovy
+- **Front:** HTML, CSS, Sass, React, Tailwind, RxJS, Vite, React Query
+- **Back:** Node.js, Express, Fastify, Prisma, Hibernate / JPA, Spring Security, JWT, Maven
+- **Dados:** MongoDB, PostgreSQL, MySQL, SQL, Redis, Mongoose, Pydantic, Zod, Pandas, NumPy
+- **Processos:** BPMN, DMN
+- **Ferramentas:** Swagger, Postman, Docker, GitHub Actions
+- **Teste e automação:** Puppeteer, Playwright, Vitest, Jest
+- **IA:** OpenAI, Gemini, Claude, LangChain, LangSmith, FLUX, OpenCV, YOLO
+- **APIs:** Google OAuth, Google Calendar, Google Classroom, Google Maps, APIs de imagem, reCAPTCHA, Cloudflare R2, Resend
 
-<div align="center">  
-  <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=SergioS0ares&bg_color=282a36&color=bd93f9&line=ff79c6&point=bd93f9&area=true&hide_border=true&border_radius=8" alt="Sérgio's Activity Graph" />
-</div>
+</details>
 
-<br>
+<p align="center"><img src="img/pt/faixa-trabalho.svg" width="100%" alt="Como eu trabalho"></p>
 
-<div align="center">
-  <img width="85%" src="https://github-readme-streak-stats.herokuapp.com/?user=SergioS0ares&theme=dracula&hide_border=true&border_radius=8" alt="GitHub Streak" />
-  
-  <br><br>
+Meu fluxo de verdade, em BPMN: do pedido até a produção, com a volta da homologação. O pulso de redstone é o token; quando chega no fim, a lâmpada acende.
 
-  <img width="85%" src="./github-metrics.svg" alt="Top Languages" />
-</div>
+<p align="center"><img src="img/pt/redstone.svg" width="100%" alt="Fluxo em BPMN: chegou demanda, entender, modelar, implementar, testar em homologação, aprovado? Se sim, publicar; se não, ajustar e voltar."></p>
 
-<br>
+**E as regras?** Viram receita. Uma tabela DMN é uma mesa de trabalho: você coloca as entradas e sai a decisão. Esta, de exemplo, decide **onde uma regra deve morar**.
 
-<div align="center">
-  <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=dracula" alt="Random Quote" />
-</div>
+Regra que o negócio muda toda semana vai para DMN, no Camunda. Regra que a TI ajusta vai para configuração. Regra que quase nunca muda fica no código, com teste.
 
-<br>
-<div align="center">
-  <p align="center"><b>Contador de Visitas / Visitors Count</b></p>  
-  <img src="https://komarev.com/ghpvc/?username=SergioS0ares&label=PROFILE+VIEWS&style=flat-square&color=bd93f9" alt="Visitors" />
-</div>
-<br>
+<p align="center"><img src="img/pt/mesa.svg" width="340" alt="Tabela DMN como mesa de trabalho: muda sempre e o negócio mantém, vai para DMN; muda e a TI mantém, vai para configuração; não muda, fica no código."></p>
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=bd93f9,ff79c6&height=120&section=footer"/>
+<p align="center"><img src="img/pt/faixa-mina.svg" width="100%" alt="Mina coletiva"></p>
+
+Cada visita a este perfil minera um bloco. O contador soma todo mundo que já passou por aqui.
+
+<p align="center"><img src="img/pt/mina.svg" alt="Mina de blocos sendo minerada"></p>
+
+<p align="center"><img src="https://komarev.com/ghpvc/?username=SergioS0ares&label=visitas&color=7cd64a&style=flat-square" alt="Contador de visitas"></p>
+
+<p align="center"><img src="img/pt/faixa-atividade.svg" width="100%" alt="Atividade"></p>
+
+Cada quadrado é um dia do último ano: quanto mais contribuições, mais raro o minério.
+
+<p align="center"><img src="img/pt/atividade.svg" width="100%" alt="Calendário de contribuições do último ano"></p>
+
+<p align="center"><img src="img/pt/faixa-linguagens.svg" width="100%" alt="Linguagens"></p>
+
+Quanto de código de cada linguagem existe nos meus repositórios públicos, contado pelo GitHub e atualizado todo dia.
+
+<p align="center"><img src="img/pt/linguagens.svg" width="100%" alt="Linguagens mais usadas nos repositórios públicos"></p>
+
+<p align="center"><img src="img/pt/caverna.svg" width="100%" alt="O ferrão fincado na terra, no fundo da caverna"></p>
