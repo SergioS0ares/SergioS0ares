@@ -9,9 +9,7 @@
 <a href="https://github.com/SergioS0ares"><img src="img/en/botao-idioma.svg" height="36" alt="Português"></a>
 </p>
 
-<p align="center"><img src="img/en/faixa-ficha.svg" width="100%" alt="Player sheet"></p>
-
-<p align="center"><img src="img/en/ficha.svg" width="220" alt="Player sheet. class: full stack dev; job: software developer at Corejur; education: B.Sc. Software Engineering · SENAI FATESG"></p>
+<p align="center"><picture><source media="(max-width: 600px)" srcset="img/en/ficha-celular.svg"><img width="100%" src="img/en/faixa-ficha.svg" alt="Player sheet"></picture><br><picture><source media="(max-width: 600px)" srcset="img/vazio.svg"><img align="left" src="img/en/ficha-lado.svg" alt="Player sheet. class: full stack dev; job: software developer at Corejur; education: B.Sc. Software Engineering · SENAI FATESG"></picture></p>
 
 Hi, I'm **Sérgio**. In 2022 I started **Software Engineering at SENAI FATESG** and began with Java: a tic-tac-toe game built on a matrix in my first semester, then AVL trees and design patterns.
 
@@ -24,7 +22,7 @@ Our capstone projects grew into real systems: a car rental, environmental crime 
 Pick yours and I'll show you what matters.
 
 <details>
-<summary><b>Survival</b> · I'm a recruiter · the essentials</summary>
+<summary><picture><source media="(max-width: 1011px)" srcset="img/en/modo-1-estreito.svg"><img width="94%" src="img/en/modo-1.svg" alt="Survival: I'm a recruiter · the essentials"></picture></summary>
 <br>
 
 #### Now
@@ -45,7 +43,7 @@ Pick yours and I'll show you what matters.
 </details>
 
 <details>
-<summary><b>Creative</b> · I'm a dev · show me code</summary>
+<summary><picture><source media="(max-width: 1011px)" srcset="img/en/modo-2-estreito.svg"><img width="94%" src="img/en/modo-2.svg" alt="Creative: I'm a dev · show me code"></picture></summary>
 <br>
 
 The open repos worth reading, and what's interesting in each:
@@ -60,7 +58,7 @@ The open repos worth reading, and what's interesting in each:
 </details>
 
 <details>
-<summary><b>Multiplayer</b> · I have a project · let's build it</summary>
+<summary><picture><source media="(max-width: 1011px)" srcset="img/en/modo-3-estreito.svg"><img width="94%" src="img/en/modo-3.svg" alt="Multiplayer: I have a project · let's build it"></picture></summary>
 <br>
 
 If your problem looks like one of these, I've solved something close:
@@ -113,12 +111,7 @@ From my Software Engineering degree: from my first project, a tic-tac-toe game, 
 <a href="https://github.com/SergioS0ares/chatbot-especialista-em-games-gemini"><img src="img/en/cartao-balao.svg" width="264" alt="Game Master bot: A chatbot that only talks about video games, built on the Gemini API."></a>
 </p>
 
-**More in the chest**
-
-- **Spring & Angular Security** · role-based access with Spring Security and guards · [SpringSeguranca](https://github.com/SergioS0ares/SpringSeguranca) · [AngularSeguranca](https://github.com/SergioS0ares/AngularSeguranca)
-- **Design patterns in Java** · Singleton, Adapter, Iterator · [Padroes-de-projeto-java](https://github.com/SergioS0ares/Padroes-de-projeto-java)
-- **MongoDB Atlas with Python** · connection and analysis with Pandas · [mongo-atlas-python](https://github.com/SergioS0ares/mongo-atlas-python)
-- **Learning Angular, TypeScript and JavaScript** · notes and examples · [Aprendizado-angular](https://github.com/SergioS0ares/Aprendizado-angular) · [Aprendizado-typescript](https://github.com/SergioS0ares/Aprendizado-typescript) · [Aprendizado-javascript](https://github.com/SergioS0ares/Aprendizado-javascript)
+<p align="center"><a href="https://github.com/SergioS0ares?tab=repositories"><picture><source media="(max-width: 1011px)" srcset="img/en/mais-no-bau-estreito.svg"><img src="img/en/mais-no-bau.svg" alt="More in the chest: Spring & Angular Security, role-based access with Spring Security and guards; Design patterns in Java, Singleton, Adapter, Iterator; MongoDB Atlas with Python, connection and analysis with Pandas; Learning Angular, TypeScript and JavaScript, notes and examples"></picture></a></p>
 
 <p align="center"><img src="img/en/faixa-inventario.svg" width="100%" alt="Inventory"></p>
 
@@ -147,19 +140,15 @@ The bottom bar is what I use every day. The chest holds everything else I've use
 
 My real workflow in BPMN: from request to production, including the staging loop. The redstone pulse is the token; when it reaches the end, the lamp lights up.
 
-<p align="center"><img src="img/en/redstone.svg" width="100%" alt="BPMN workflow: request arrives, understand, model, build, test on staging, approved? If yes, release; if not, fix and loop back."></p>
-
-**And the rules?** They become recipes. A DMN table is a crafting table: put the inputs in and the decision comes out. This one, as an example, decides **where a rule should live**.
-
-Rules the business changes every week go to DMN, on Camunda. Rules IT tweaks go to configuration. Rules that almost never change stay in code, with tests.
-
-<p align="center"><img src="img/en/mesa.svg" width="340" alt="DMN table as a crafting table: changes often and the business owns it, goes to DMN; IT owns it, goes to configuration; rarely changes, stays in code."></p>
+<p align="center"><picture><source media="(max-width: 1011px)" srcset="img/en/trabalho-estreito.svg"><img src="img/en/trabalho.svg" alt="BPMN workflow: request arrives, understand, model, build, test on staging, approved? If yes, release; if not, fix and loop back. And the rules? They become recipes. A DMN table is a crafting table: put the inputs in and the decision comes out. This one, as an example, decides where a rule should live. Rules the business changes every week go to DMN, on Camunda. Rules IT tweaks go to configuration. Rules that almost never change stay in code, with tests."></picture></p>
 
 <p align="center"><img src="img/en/faixa-mina.svg" width="100%" alt="Community mine"></p>
 
-Every visit to this profile mines a block. The counter adds up everyone who has stopped by.
+Click a column to mine its top block. You might get coal, iron, gold or a diamond, and whoever finds the diamond resets the world. The click opens a ready-made issue: just submit it (you need to be signed in to GitHub) and the block breaks here a few seconds later.
 
-<p align="center"><img src="img/en/mina.svg" alt="A block mine being mined"></p>
+<p align="center"><a href="https://github.com/SergioS0ares/SergioS0ares/issues/new?title=mine%3A%20dig%20column%201&body=Just%20click%20%2A%2ACreate%2A%2A.%20The%20profile%20breaks%20the%20top%20block%20of%20column%201%2C%20replies%20here%20with%20what%20you%20found%20and%20closes%20this%20issue%20on%20its%20own."><img src="img/mina/coluna-1.svg?v=1-0" width="5.2%" alt="Mine column 1"></a><a href="https://github.com/SergioS0ares/SergioS0ares/issues/new?title=mine%3A%20dig%20column%202&body=Just%20click%20%2A%2ACreate%2A%2A.%20The%20profile%20breaks%20the%20top%20block%20of%20column%202%2C%20replies%20here%20with%20what%20you%20found%20and%20closes%20this%20issue%20on%20its%20own."><img src="img/mina/coluna-2.svg?v=1-0" width="5.2%" alt="Mine column 2"></a><a href="https://github.com/SergioS0ares/SergioS0ares/issues/new?title=mine%3A%20dig%20column%203&body=Just%20click%20%2A%2ACreate%2A%2A.%20The%20profile%20breaks%20the%20top%20block%20of%20column%203%2C%20replies%20here%20with%20what%20you%20found%20and%20closes%20this%20issue%20on%20its%20own."><img src="img/mina/coluna-3.svg?v=1-0" width="5.2%" alt="Mine column 3"></a><a href="https://github.com/SergioS0ares/SergioS0ares/issues/new?title=mine%3A%20dig%20column%204&body=Just%20click%20%2A%2ACreate%2A%2A.%20The%20profile%20breaks%20the%20top%20block%20of%20column%204%2C%20replies%20here%20with%20what%20you%20found%20and%20closes%20this%20issue%20on%20its%20own."><img src="img/mina/coluna-4.svg?v=1-0" width="5.2%" alt="Mine column 4"></a><a href="https://github.com/SergioS0ares/SergioS0ares/issues/new?title=mine%3A%20dig%20column%205&body=Just%20click%20%2A%2ACreate%2A%2A.%20The%20profile%20breaks%20the%20top%20block%20of%20column%205%2C%20replies%20here%20with%20what%20you%20found%20and%20closes%20this%20issue%20on%20its%20own."><img src="img/mina/coluna-5.svg?v=1-0" width="5.2%" alt="Mine column 5"></a><a href="https://github.com/SergioS0ares/SergioS0ares/issues/new?title=mine%3A%20dig%20column%206&body=Just%20click%20%2A%2ACreate%2A%2A.%20The%20profile%20breaks%20the%20top%20block%20of%20column%206%2C%20replies%20here%20with%20what%20you%20found%20and%20closes%20this%20issue%20on%20its%20own."><img src="img/mina/coluna-6.svg?v=1-0" width="5.2%" alt="Mine column 6"></a><a href="https://github.com/SergioS0ares/SergioS0ares/issues/new?title=mine%3A%20dig%20column%207&body=Just%20click%20%2A%2ACreate%2A%2A.%20The%20profile%20breaks%20the%20top%20block%20of%20column%207%2C%20replies%20here%20with%20what%20you%20found%20and%20closes%20this%20issue%20on%20its%20own."><img src="img/mina/coluna-7.svg?v=1-0" width="5.2%" alt="Mine column 7"></a><a href="https://github.com/SergioS0ares/SergioS0ares/issues/new?title=mine%3A%20dig%20column%208&body=Just%20click%20%2A%2ACreate%2A%2A.%20The%20profile%20breaks%20the%20top%20block%20of%20column%208%2C%20replies%20here%20with%20what%20you%20found%20and%20closes%20this%20issue%20on%20its%20own."><img src="img/mina/coluna-8.svg?v=1-0" width="5.2%" alt="Mine column 8"></a><a href="https://github.com/SergioS0ares/SergioS0ares/issues/new?title=mine%3A%20dig%20column%209&body=Just%20click%20%2A%2ACreate%2A%2A.%20The%20profile%20breaks%20the%20top%20block%20of%20column%209%2C%20replies%20here%20with%20what%20you%20found%20and%20closes%20this%20issue%20on%20its%20own."><img src="img/mina/coluna-9.svg?v=1-0" width="5.2%" alt="Mine column 9"></a><a href="https://github.com/SergioS0ares/SergioS0ares/issues/new?title=mine%3A%20dig%20column%2010&body=Just%20click%20%2A%2ACreate%2A%2A.%20The%20profile%20breaks%20the%20top%20block%20of%20column%2010%2C%20replies%20here%20with%20what%20you%20found%20and%20closes%20this%20issue%20on%20its%20own."><img src="img/mina/coluna-10.svg?v=1-0" width="5.2%" alt="Mine column 10"></a><a href="https://github.com/SergioS0ares/SergioS0ares/issues/new?title=mine%3A%20dig%20column%2011&body=Just%20click%20%2A%2ACreate%2A%2A.%20The%20profile%20breaks%20the%20top%20block%20of%20column%2011%2C%20replies%20here%20with%20what%20you%20found%20and%20closes%20this%20issue%20on%20its%20own."><img src="img/mina/coluna-11.svg?v=1-0" width="5.2%" alt="Mine column 11"></a><a href="https://github.com/SergioS0ares/SergioS0ares/issues/new?title=mine%3A%20dig%20column%2012&body=Just%20click%20%2A%2ACreate%2A%2A.%20The%20profile%20breaks%20the%20top%20block%20of%20column%2012%2C%20replies%20here%20with%20what%20you%20found%20and%20closes%20this%20issue%20on%20its%20own."><img src="img/mina/coluna-12.svg?v=1-0" width="5.2%" alt="Mine column 12"></a></p>
+
+<p align="center"><picture><source media="(max-width: 600px)" srcset="img/en/mina-placar-estreito.svg?v=1-0"><img src="img/en/mina-placar.svg?v=1-0" alt="Blocks mined: 0; diamonds: 0; world #1"></picture></p>
 
 <p align="center"><img src="https://komarev.com/ghpvc/?username=SergioS0ares&label=visits&color=7cd64a&style=flat-square" alt="Visit counter"></p>
 

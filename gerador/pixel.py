@@ -105,3 +105,79 @@ def quebra(texto, maximo):
     if atual:
         linhas.append(atual)
     return linhas
+
+
+# ---------------------------------------------------------------- texto proporcional
+
+SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
+
+# larguras da Arial em milésimos de em; as outras fontes sem serifa ficam perto disso
+_ARIAL = dict(zip(
+    " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~",
+    [278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278] + [556] * 10 +
+    [278, 278, 584, 584, 584, 556, 1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778,
+     667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556, 333, 556, 556, 500, 556, 556,
+     278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334,
+     260, 334, 584]))
+
+
+def _base(ch):
+    import unicodedata
+    return unicodedata.normalize('NFD', ch)[0]
+
+
+def largura_prop(texto, tamanho, negrito=False):
+    """Largura estimada de um texto em fonte sem serifa, com folga para a fonte do sistema de quem vê."""
+    total = sum(_ARIAL.get(_base(c), 278 if c == '·' else 600) for c in texto)
+    return total / 1000 * tamanho * (1.09 if negrito else 1.0) * 1.06
+
+
+def quebra_rica(texto, largura, tamanho):
+    """Quebra um texto com **negrito** em linhas que cabem em `largura`.
+
+    Cada linha é uma lista de palavras; cada palavra é uma lista de trechos (texto, negrito), para a
+    pontuação logo depois de um negrito ficar grudada nele."""
+    palavras, colar = [], False
+    for k, parte in enumerate(texto.split('**')):
+        neg = k % 2 == 1
+        pedacos = parte.split(' ')
+        for j, pd in enumerate(pedacos):
+            if not pd:
+                colar = False
+                continue
+            if j == 0 and colar and palavras:
+                palavras[-1].append((pd, neg))
+            else:
+                palavras.append([(pd, neg)])
+            colar = True
+        colar = bool(parte) and not parte.endswith(' ')
+    linhas, atual, w = [], [], 0.0
+    espaco = largura_prop(' ', tamanho)
+    for pal in palavras:
+        wp = sum(largura_prop(t, tamanho, n) for t, n in pal)
+        if atual and w + espaco + wp > largura:
+            linhas.append(atual)
+            atual, w = [], 0.0
+        w += (espaco if atual else 0) + wp
+        atual.append(pal)
+    if atual:
+        linhas.append(atual)
+    return linhas
+
+
+def texto_rico(linhas, x, y, tamanho, entrelinha, cor, cor_negrito, ancora='start'):
+    """Desenha as linhas de quebra_rica, juntando os trechos seguidos com o mesmo peso."""
+    out = []
+    for i, linha in enumerate(linhas):
+        trechos = []
+        for k, pal in enumerate(linha):
+            for j, (t, neg) in enumerate(pal):
+                t = (' ' if k > 0 and j == 0 else '') + t
+                if trechos and trechos[-1][1] == neg:
+                    trechos[-1][0] += t
+                else:
+                    trechos.append([t, neg])
+        spans = ''.join(f'<tspan font-weight="700" fill="{cor_negrito}">{esc(t)}</tspan>' if neg else f'<tspan>{esc(t)}</tspan>'
+                        for t, neg in trechos)
+        out.append(f'<text x="{x}" y="{y + i * entrelinha:.1f}" font-size="{tamanho}" fill="{cor}" text-anchor="{ancora}" xml:space="preserve">{spans}</text>')
+    return ''.join(out)

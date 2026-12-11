@@ -9,9 +9,7 @@
 <a href="https://github.com/SergioS0ares/SergioS0ares/blob/main/README.en.md"><img src="img/pt/botao-idioma.svg" height="36" alt="English"></a>
 </p>
 
-<p align="center"><img src="img/pt/faixa-ficha.svg" width="100%" alt="Ficha do jogador"></p>
-
-<p align="center"><img src="img/pt/ficha.svg" width="220" alt="Ficha do jogador. classe: dev full stack; trabalho: desenvolvedor de software na Corejur; formação: Engenharia de Software · SENAI FATESG · formado"></p>
+<p align="center"><picture><source media="(max-width: 600px)" srcset="img/pt/ficha-celular.svg"><img width="100%" src="img/pt/faixa-ficha.svg" alt="Ficha do jogador"></picture><br><picture><source media="(max-width: 600px)" srcset="img/vazio.svg"><img align="left" src="img/pt/ficha-lado.svg" alt="Ficha do jogador. classe: dev full stack; trabalho: desenvolvedor de software na Corejur; formação: Engenharia de Software · SENAI FATESG · formado"></picture></p>
 
 Oi, eu sou o **Sérgio**. Em 2022 entrei em **Engenharia de Software no SENAI FATESG** e comecei pelo Java: um jogo da velha feito com matriz no primeiro período, depois árvore AVL e padrões de projeto.
 
@@ -24,7 +22,7 @@ Nos projetos integradores da faculdade vieram sistemas de verdade: uma locadora 
 Escolha o seu e eu te mostro o que interessa.
 
 <details>
-<summary><b>Sobrevivência</b> · sou recrutador(a) · o essencial</summary>
+<summary><picture><source media="(max-width: 1011px)" srcset="img/pt/modo-1-estreito.svg"><img width="94%" src="img/pt/modo-1.svg" alt="Sobrevivência: sou recrutador(a) · o essencial"></picture></summary>
 <br>
 
 #### Agora
@@ -45,7 +43,7 @@ Escolha o seu e eu te mostro o que interessa.
 </details>
 
 <details>
-<summary><b>Criativo</b> · sou dev · me mostra código</summary>
+<summary><picture><source media="(max-width: 1011px)" srcset="img/pt/modo-2-estreito.svg"><img width="94%" src="img/pt/modo-2.svg" alt="Criativo: sou dev · me mostra código"></picture></summary>
 <br>
 
 Os repositórios abertos que valem a leitura, e o que tem de interessante em cada um:
@@ -60,7 +58,7 @@ Os repositórios abertos que valem a leitura, e o que tem de interessante em cad
 </details>
 
 <details>
-<summary><b>Multijogador</b> · tenho um projeto · vamos construir junto</summary>
+<summary><picture><source media="(max-width: 1011px)" srcset="img/pt/modo-3-estreito.svg"><img width="94%" src="img/pt/modo-3.svg" alt="Multijogador: tenho um projeto · vamos construir junto"></picture></summary>
 <br>
 
 Se o seu problema parece com um destes, eu já resolvi algo parecido:
@@ -113,12 +111,7 @@ Da Engenharia de Software: do primeiro projeto, um jogo da velha, até os projet
 <a href="https://github.com/SergioS0ares/chatbot-especialista-em-games-gemini"><img src="img/pt/cartao-balao.svg" width="264" alt="Mestre dos Games: Chatbot que só fala de videogame, feito com a API do Gemini."></a>
 </p>
 
-**Mais no baú**
-
-- **Spring e Angular Segurança** · papéis de acesso com Spring Security e guards · [SpringSeguranca](https://github.com/SergioS0ares/SpringSeguranca) · [AngularSeguranca](https://github.com/SergioS0ares/AngularSeguranca)
-- **Padrões de projeto em Java** · Singleton, Adapter, Iterator · [Padroes-de-projeto-java](https://github.com/SergioS0ares/Padroes-de-projeto-java)
-- **MongoDB Atlas com Python** · conexão e análise com Pandas · [mongo-atlas-python](https://github.com/SergioS0ares/mongo-atlas-python)
-- **Aprendizado Angular, TypeScript e JavaScript** · anotações e exemplos · [Aprendizado-angular](https://github.com/SergioS0ares/Aprendizado-angular) · [Aprendizado-typescript](https://github.com/SergioS0ares/Aprendizado-typescript) · [Aprendizado-javascript](https://github.com/SergioS0ares/Aprendizado-javascript)
+<p align="center"><a href="https://github.com/SergioS0ares?tab=repositories"><picture><source media="(max-width: 1011px)" srcset="img/pt/mais-no-bau-estreito.svg"><img src="img/pt/mais-no-bau.svg" alt="Mais no baú: Spring e Angular Segurança, papéis de acesso com Spring Security e guards; Padrões de projeto em Java, Singleton, Adapter, Iterator; MongoDB Atlas com Python, conexão e análise com Pandas; Aprendizado Angular, TypeScript e JavaScript, anotações e exemplos"></picture></a></p>
 
 <p align="center"><img src="img/pt/faixa-inventario.svg" width="100%" alt="Inventário"></p>
 
@@ -147,19 +140,15 @@ Na barra de baixo, o que eu uso todo dia. No baú, tudo o que já usei: linguage
 
 Meu fluxo de verdade, em BPMN: do pedido até a produção, com a volta da homologação. O pulso de redstone é o token; quando chega no fim, a lâmpada acende.
 
-<p align="center"><img src="img/pt/redstone.svg" width="100%" alt="Fluxo em BPMN: chegou demanda, entender, modelar, implementar, testar em homologação, aprovado? Se sim, publicar; se não, ajustar e voltar."></p>
-
-**E as regras?** Viram receita. Uma tabela DMN é uma mesa de trabalho: você coloca as entradas e sai a decisão. Esta, de exemplo, decide **onde uma regra deve morar**.
-
-Regra que o negócio muda toda semana vai para DMN, no Camunda. Regra que a TI ajusta vai para configuração. Regra que quase nunca muda fica no código, com teste.
-
-<p align="center"><img src="img/pt/mesa.svg" width="340" alt="Tabela DMN como mesa de trabalho: muda sempre e o negócio mantém, vai para DMN; muda e a TI mantém, vai para configuração; não muda, fica no código."></p>
+<p align="center"><picture><source media="(max-width: 1011px)" srcset="img/pt/trabalho-estreito.svg"><img src="img/pt/trabalho.svg" alt="Fluxo em BPMN: chegou demanda, entender, modelar, implementar, testar em homologação, aprovado? Se sim, publicar; se não, ajustar e voltar. E as regras? Viram receita. Uma tabela DMN é uma mesa de trabalho: você coloca as entradas e sai a decisão. Esta, de exemplo, decide onde uma regra deve morar. Regra que o negócio muda toda semana vai para DMN, no Camunda. Regra que a TI ajusta vai para configuração. Regra que quase nunca muda fica no código, com teste."></picture></p>
 
 <p align="center"><img src="img/pt/faixa-mina.svg" width="100%" alt="Mina coletiva"></p>
 
-Cada visita a este perfil minera um bloco. O contador soma todo mundo que já passou por aqui.
+Clique numa coluna para minerar o bloco de cima. Pode sair carvão, ferro, ouro ou diamante, e quem acha o diamante recomeça o mundo. O clique abre uma issue pronta: é só enviar (precisa estar logado no GitHub) e em alguns segundos o bloco quebra aqui.
 
-<p align="center"><img src="img/pt/mina.svg" alt="Mina de blocos sendo minerada"></p>
+<p align="center"><a href="https://github.com/SergioS0ares/SergioS0ares/issues/new?title=mina%3A%20minerar%20coluna%201&body=%C3%89%20s%C3%B3%20clicar%20em%20%2A%2ACreate%2A%2A.%20O%20perfil%20quebra%20o%20bloco%20de%20cima%20da%20coluna%201%2C%20responde%20aqui%20com%20o%20que%20voc%C3%AA%20achou%20e%20fecha%20esta%20issue%20sozinho."><img src="img/mina/coluna-1.svg?v=1-0" width="5.2%" alt="Minerar a coluna 1"></a><a href="https://github.com/SergioS0ares/SergioS0ares/issues/new?title=mina%3A%20minerar%20coluna%202&body=%C3%89%20s%C3%B3%20clicar%20em%20%2A%2ACreate%2A%2A.%20O%20perfil%20quebra%20o%20bloco%20de%20cima%20da%20coluna%202%2C%20responde%20aqui%20com%20o%20que%20voc%C3%AA%20achou%20e%20fecha%20esta%20issue%20sozinho."><img src="img/mina/coluna-2.svg?v=1-0" width="5.2%" alt="Minerar a coluna 2"></a><a href="https://github.com/SergioS0ares/SergioS0ares/issues/new?title=mina%3A%20minerar%20coluna%203&body=%C3%89%20s%C3%B3%20clicar%20em%20%2A%2ACreate%2A%2A.%20O%20perfil%20quebra%20o%20bloco%20de%20cima%20da%20coluna%203%2C%20responde%20aqui%20com%20o%20que%20voc%C3%AA%20achou%20e%20fecha%20esta%20issue%20sozinho."><img src="img/mina/coluna-3.svg?v=1-0" width="5.2%" alt="Minerar a coluna 3"></a><a href="https://github.com/SergioS0ares/SergioS0ares/issues/new?title=mina%3A%20minerar%20coluna%204&body=%C3%89%20s%C3%B3%20clicar%20em%20%2A%2ACreate%2A%2A.%20O%20perfil%20quebra%20o%20bloco%20de%20cima%20da%20coluna%204%2C%20responde%20aqui%20com%20o%20que%20voc%C3%AA%20achou%20e%20fecha%20esta%20issue%20sozinho."><img src="img/mina/coluna-4.svg?v=1-0" width="5.2%" alt="Minerar a coluna 4"></a><a href="https://github.com/SergioS0ares/SergioS0ares/issues/new?title=mina%3A%20minerar%20coluna%205&body=%C3%89%20s%C3%B3%20clicar%20em%20%2A%2ACreate%2A%2A.%20O%20perfil%20quebra%20o%20bloco%20de%20cima%20da%20coluna%205%2C%20responde%20aqui%20com%20o%20que%20voc%C3%AA%20achou%20e%20fecha%20esta%20issue%20sozinho."><img src="img/mina/coluna-5.svg?v=1-0" width="5.2%" alt="Minerar a coluna 5"></a><a href="https://github.com/SergioS0ares/SergioS0ares/issues/new?title=mina%3A%20minerar%20coluna%206&body=%C3%89%20s%C3%B3%20clicar%20em%20%2A%2ACreate%2A%2A.%20O%20perfil%20quebra%20o%20bloco%20de%20cima%20da%20coluna%206%2C%20responde%20aqui%20com%20o%20que%20voc%C3%AA%20achou%20e%20fecha%20esta%20issue%20sozinho."><img src="img/mina/coluna-6.svg?v=1-0" width="5.2%" alt="Minerar a coluna 6"></a><a href="https://github.com/SergioS0ares/SergioS0ares/issues/new?title=mina%3A%20minerar%20coluna%207&body=%C3%89%20s%C3%B3%20clicar%20em%20%2A%2ACreate%2A%2A.%20O%20perfil%20quebra%20o%20bloco%20de%20cima%20da%20coluna%207%2C%20responde%20aqui%20com%20o%20que%20voc%C3%AA%20achou%20e%20fecha%20esta%20issue%20sozinho."><img src="img/mina/coluna-7.svg?v=1-0" width="5.2%" alt="Minerar a coluna 7"></a><a href="https://github.com/SergioS0ares/SergioS0ares/issues/new?title=mina%3A%20minerar%20coluna%208&body=%C3%89%20s%C3%B3%20clicar%20em%20%2A%2ACreate%2A%2A.%20O%20perfil%20quebra%20o%20bloco%20de%20cima%20da%20coluna%208%2C%20responde%20aqui%20com%20o%20que%20voc%C3%AA%20achou%20e%20fecha%20esta%20issue%20sozinho."><img src="img/mina/coluna-8.svg?v=1-0" width="5.2%" alt="Minerar a coluna 8"></a><a href="https://github.com/SergioS0ares/SergioS0ares/issues/new?title=mina%3A%20minerar%20coluna%209&body=%C3%89%20s%C3%B3%20clicar%20em%20%2A%2ACreate%2A%2A.%20O%20perfil%20quebra%20o%20bloco%20de%20cima%20da%20coluna%209%2C%20responde%20aqui%20com%20o%20que%20voc%C3%AA%20achou%20e%20fecha%20esta%20issue%20sozinho."><img src="img/mina/coluna-9.svg?v=1-0" width="5.2%" alt="Minerar a coluna 9"></a><a href="https://github.com/SergioS0ares/SergioS0ares/issues/new?title=mina%3A%20minerar%20coluna%2010&body=%C3%89%20s%C3%B3%20clicar%20em%20%2A%2ACreate%2A%2A.%20O%20perfil%20quebra%20o%20bloco%20de%20cima%20da%20coluna%2010%2C%20responde%20aqui%20com%20o%20que%20voc%C3%AA%20achou%20e%20fecha%20esta%20issue%20sozinho."><img src="img/mina/coluna-10.svg?v=1-0" width="5.2%" alt="Minerar a coluna 10"></a><a href="https://github.com/SergioS0ares/SergioS0ares/issues/new?title=mina%3A%20minerar%20coluna%2011&body=%C3%89%20s%C3%B3%20clicar%20em%20%2A%2ACreate%2A%2A.%20O%20perfil%20quebra%20o%20bloco%20de%20cima%20da%20coluna%2011%2C%20responde%20aqui%20com%20o%20que%20voc%C3%AA%20achou%20e%20fecha%20esta%20issue%20sozinho."><img src="img/mina/coluna-11.svg?v=1-0" width="5.2%" alt="Minerar a coluna 11"></a><a href="https://github.com/SergioS0ares/SergioS0ares/issues/new?title=mina%3A%20minerar%20coluna%2012&body=%C3%89%20s%C3%B3%20clicar%20em%20%2A%2ACreate%2A%2A.%20O%20perfil%20quebra%20o%20bloco%20de%20cima%20da%20coluna%2012%2C%20responde%20aqui%20com%20o%20que%20voc%C3%AA%20achou%20e%20fecha%20esta%20issue%20sozinho."><img src="img/mina/coluna-12.svg?v=1-0" width="5.2%" alt="Minerar a coluna 12"></a></p>
+
+<p align="center"><picture><source media="(max-width: 600px)" srcset="img/pt/mina-placar-estreito.svg?v=1-0"><img src="img/pt/mina-placar.svg?v=1-0" alt="Blocos minerados: 0; diamantes: 0; mundo nº 1"></picture></p>
 
 <p align="center"><img src="https://komarev.com/ghpvc/?username=SergioS0ares&label=visitas&color=7cd64a&style=flat-square" alt="Contador de visitas"></p>
 

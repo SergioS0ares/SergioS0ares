@@ -242,8 +242,17 @@ DMN_TEXTO = (
      'Rules the business changes every week go to DMN, on Camunda. Rules IT tweaks go to configuration. Rules that almost never change stay in code, with tests.'],
 )
 
-MINA_CAP = ('Cada visita a este perfil minera um bloco. O contador soma todo mundo que já passou por aqui.',
-            'Every visit to this profile mines a block. The counter adds up everyone who has stopped by.')
+MINA_CAP = ('Clique numa coluna para minerar o bloco de cima. Pode sair carvão, ferro, ouro ou diamante, e quem acha o diamante recomeça o mundo. '
+            'O clique abre uma issue pronta: é só enviar (precisa estar logado no GitHub) e em alguns segundos o bloco quebra aqui.',
+            'Click a column to mine its top block. You might get coal, iron, gold or a diamond, and whoever finds the diamond resets the world. '
+            'The click opens a ready-made issue: just submit it (you need to be signed in to GitHub) and the block breaks here a few seconds later.')
+# a issue que cada coluna abre: título (lido pelo gerador/minerar.py) e corpo
+MINA_ISSUE = (
+    ('mina: minerar coluna {n}',
+     'É só clicar em **Create**. O perfil quebra o bloco de cima da coluna {n}, responde aqui com o que você achou e fecha esta issue sozinho.'),
+    ('mine: dig column {n}',
+     'Just click **Create**. The profile breaks the top block of column {n}, replies here with what you found and closes this issue on its own.'),
+)
 CONTADOR_ROTULO = ('visitas', 'visits')
 
 LINGUAGENS_CAP = ('Quanto de código de cada linguagem existe nos meus repositórios públicos, contado pelo GitHub e atualizado todo dia.',

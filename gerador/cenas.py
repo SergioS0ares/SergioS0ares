@@ -4,10 +4,19 @@ import math
 import pathlib
 import re
 
-from pixel import MONO, esc, grade, largura_texto, quebra, rng, svg, texto_pixel
+from pixel import MONO, SANS, esc, grade, largura_texto, quebra, quebra_rica, rng, svg, texto_pixel, texto_rico
 import dados as D
+import mina as M
 
 PASTA = pathlib.Path(__file__).resolve().parent
+
+
+def _embutir(pronto, x, y, w=None, h=None):
+    """Põe um SVG já gerado dentro de outro, em (x, y), opcionalmente redimensionado para w x h."""
+    raiz = re.match(r'<svg [^>]*>', pronto).group(0)
+    W, H = (float(v) for v in re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', raiz).groups())
+    w, h = w or W, h or H
+    return f'<svg x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" viewBox="0 0 {W:g} {H:g}">{pronto[len(raiz):-6]}</svg>'
 
 # ---------------------------------------------------------------- faixas
 
@@ -201,6 +210,22 @@ def ficha(l, repos, desde):
     return svg(W, H, fundo + ''.join(o) + f'<g font-family="{MONO}">{"".join(texto)}</g>')
 
 
+def ficha_lado(l, repos, desde):
+    """A ficha que fica à esquerda do texto: folga de 14 px em cima para alinhar com a primeira linha."""
+    f = ficha(l, repos, desde)
+    W, H = (int(v) for v in re.search(r'viewBox="0 0 (\d+) (\d+)"', f).groups())
+    return svg(W, H + 14, _embutir(f, 0, 14))
+
+
+def ficha_celular(l, repos, desde):
+    """No celular a faixa e a ficha viram uma imagem só, com a ficha centralizada embaixo da faixa."""
+    W = 420
+    hf = 48 * W / 900
+    f = ficha(l, repos, desde)
+    fw, fh = (int(v) for v in re.search(r'viewBox="0 0 (\d+) (\d+)"', f).groups())
+    return svg(W, math.ceil(hf + 14 + fh), _embutir(faixa(0, l), 0, 0, W, hf) + _embutir(f, (W - fw) / 2, hf + 14))
+
+
 # ---------------------------------------------------------------- cartões
 
 ICONES = {
@@ -354,10 +379,9 @@ def inventario(l):
 
 # ---------------------------------------------------------------- como eu trabalho
 
-def redstone(l):
-    W, H = 900, 250
-    o = [f'<rect width="{W}" height="{H}" fill="#1b1820"/><rect width="{W}" height="3" fill="#3b3446"/><rect width="3" height="{H}" fill="#3b3446"/>'
-         f'<rect y="{H - 3}" width="{W}" height="3" fill="#0b0a0e"/><rect x="{W - 3}" width="3" height="{H}" fill="#0b0a0e"/>']
+def _redstone_corpo(l):
+    """O desenho do fluxo sem o painel em volta: devolve (corpo, defs), em 900x250."""
+    o = []
     defs = '<filter id="brilho" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>'
     fios = ['M56 110H82', 'M182 110H210', 'M310 110H328', 'M372 110H392', 'M492 110H520', 'M620 110H643', 'M687 110H712', 'M812 110H834', 'M665 132V200H622', 'M522 200H350V132']
     for d in fios:
@@ -415,7 +439,13 @@ def redstone(l):
         o.append(f'<text x="{x}" y="{y}" fill="#f4efe2" font-size="11.5" text-anchor="middle">{esc(t[l])}</text>')
     o.append(f'<text x="700" y="100" fill="#f4efe2" font-size="10.5" text-anchor="middle">{("sim", "yes")[l]}</text>')
     o.append(f'<text x="680" y="176" fill="#f4efe2" font-size="10.5">{("não", "no")[l]}</text>')
-    return svg(W, H, f'<g font-family="{MONO}">{"".join(o)}</g>', defs=defs)
+    return f'<g font-family="{MONO}">{"".join(o)}</g>', defs
+
+
+def redstone(l):
+    W, H = 900, 250
+    corpo, defs = _redstone_corpo(l)
+    return svg(W, H, _painel(W, H) + corpo, defs=defs)
 
 
 def _pix(linhas, pal, s, x=0, y=0):
@@ -492,78 +522,211 @@ ITEM = {
     'ouro': (['........', '..oooo..', '.oOoooo.', '.ooooOo.', '.ooooo..', '..ooo...', '........', '........'], {'o': '#f5c542', 'O': '#fff1a8'}),
     'diamante': (['..dddd..', '.dDdddd.', 'dddddddd', '.dddddd.', '..dddd..', '...dd...', '........', '........'], {'d': '#5fe3e0', 'D': '#d6fffe'}),
 }
+MINA_B = 44
+MINA_COL_W, MINA_COL_H = MINA_B, M.LINHAS * MINA_B + 6
 
 
-def _sorteio(v):
-    return None if v < .55 else 'carvao' if v < .78 else 'ferro' if v < .92 else 'ouro' if v < .985 else 'diamante'
+def _bloco_mina(linha, r):
+    if linha == 0:
+        base, sp = '#7a4f2c', ['#6b4426', '#8a5a33']
+    elif linha < 3:
+        base, sp = '#7d7d7d', ['#6a6a6a', '#8f8f8f']
+    else:
+        base, sp = '#4a4a55', ['#3d3d47', '#5a5a66']
+    s = [f'<rect width="8" height="8" fill="{base}"/>']
+    for i in range(9):
+        s.append(f'<rect x="{math.floor(r() * 8)}" y="{math.floor(r() * 8)}" width="1" height="1" fill="{sp[i % 2]}"/>')
+    if linha == 0:
+        s.append('<rect width="8" height="2" fill="#5fa83a"/><rect y="2" width="1" height="1" fill="#5fa83a"/>'
+                 '<rect x="3" y="2" width="1" height="1" fill="#5fa83a"/><rect x="6" y="2" width="1" height="1" fill="#5fa83a"/>')
+    # borda de cada bloco: luz em cima e à esquerda, sombra embaixo e à direita
+    s.append('<rect width="8" height=".25" fill="#fff" fill-opacity=".12"/><rect width=".25" height="8" fill="#fff" fill-opacity=".12"/>'
+             '<rect y="7.75" width="8" height=".25" fill="#000" fill-opacity=".3"/><rect x="7.75" width=".25" height="8" fill="#000" fill-opacity=".3"/>')
+    return ''.join(s)
 
 
-def mina(l):
-    COLS, LIN, B = 12, 4, 44
-    W, H = COLS * B + 6, LIN * B + 6
-    defs = ('<pattern id="racha" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">'
-            '<rect width="2" height="8" fill="#000" fill-opacity=".6"/></pattern>')
-    r = rng(33)
+def mina_coluna(estado, c):
+    """Uma coluna da mina (o README junta as 12 lado a lado, cada uma com o seu link de mineração)."""
+    B, W, H = MINA_B, MINA_COL_W, MINA_COL_H
     o = [f'<rect width="{W}" height="{H}" fill="#111"/>']
-    vazios, cheios = [], []
+    ultimo = estado.get('ultimo') or {}
+    for lr in range(M.LINHAS):
+        y = 3 + lr * B
+        r = rng(estado['mundo'] * 1000 + lr * 100 + c)
+        if not M.minerado(estado, lr, c):
+            o.append(f'<svg y="{y}" width="{B}" height="{B}" viewBox="0 0 8 8">{_bloco_mina(lr, r)}</svg>')
+            continue
+        o.append(f'<rect y="{y}" width="{B}" height="{B}" fill="#1a1720"/>')
+        for _ in range(4):
+            o.append(f'<rect x="{math.floor(r() * 8) * 5 + 2}" y="{y + math.floor(r() * 8) * 5 + 2}" width="3" height="3" fill="#24202c"/>')
+        nome = M.item_em(estado, lr, c)
+        if nome:
+            linhas, pal = ITEM[nome]
+            atraso = (c * .37 + lr * .21) % 1.6
+            o.append(f'<g>{grade(linhas, pal, 3, 10, y + 10)}'
+                     f'<animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="1.6s" begin="-{atraso:.2f}s" repeatCount="indefinite"/></g>')
+        if ultimo.get('mundo') == estado['mundo'] and ultimo.get('linha') == lr and ultimo.get('coluna') == c:
+            # o bloco que acabou de ser quebrado solta umas faíscas
+            for k, (fx, fy) in enumerate(((8, 30), (30, 26), (18, 36), (34, 34))):
+                o.append(f'<rect x="{fx}" y="{y + fy}" width="3" height="3" fill="#f4efe2" opacity="0">'
+                         f'<animate attributeName="opacity" values="0;.9;0" dur="2.4s" begin="{k * .5:.1f}s" repeatCount="indefinite"/>'
+                         f'<animate attributeName="y" values="{y + fy};{y + fy - 14}" dur="2.4s" begin="{k * .5:.1f}s" repeatCount="indefinite"/></rect>')
+    o.append(f'<rect width="{W}" height="3" fill="#111"/><rect y="{H - 3}" width="{W}" height="3" fill="#111"/>')
+    if c == 0:
+        o.append(f'<rect width="3" height="{H}" fill="#111"/>')
+    if c == M.COLUNAS - 1:
+        o.append(f'<rect x="{W - 3}" width="3" height="{H}" fill="#111"/>')
+    return svg(W, H, ''.join(o))
 
-    def bloco(linha, x, y):
-        if linha == 0:
-            base, sp = '#7a4f2c', ['#6b4426', '#8a5a33']
-        elif linha < 3:
-            base, sp = '#7d7d7d', ['#6a6a6a', '#8f8f8f']
-        else:
-            base, sp = '#4a4a55', ['#3d3d47', '#5a5a66']
-        s = [f'<rect width="8" height="8" fill="{base}"/>']
-        for i in range(9):
-            s.append(f'<rect x="{math.floor(r() * 8)}" y="{math.floor(r() * 8)}" width="1" height="1" fill="{sp[i % 2]}"/>')
-        if linha == 0:
-            s.append('<rect width="8" height="2" fill="#5fa83a"/><rect y="2" width="1" height="1" fill="#5fa83a"/>'
-                     '<rect x="3" y="2" width="1" height="1" fill="#5fa83a"/><rect x="6" y="2" width="1" height="1" fill="#5fa83a"/>')
-        # borda de cada bloco: luz em cima e à esquerda, sombra embaixo e à direita
-        s.append('<rect width="8" height=".25" fill="#fff" fill-opacity=".12"/><rect width=".25" height="8" fill="#fff" fill-opacity=".12"/>'
-                 '<rect y="7.75" width="8" height=".25" fill="#000" fill-opacity=".3"/><rect x="7.75" width=".25" height="8" fill="#000" fill-opacity=".3"/>')
-        return f'<svg x="{x}" y="{y}" width="{B}" height="{B}" viewBox="0 0 8 8">{"".join(s)}</svg>'
 
-    def item(nome, x, y, atraso):
-        if not nome:
-            return ''
-        linhas, pal = ITEM[nome]
-        return (f'<g>{grade(linhas, pal, 3, x + 10, y + 10)}'
-                f'<animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="1.6s" begin="-{atraso:.1f}s" repeatCount="indefinite"/></g>')
+def mina_placar(estado, l, largo=True):
+    """Contadores e mineradores, embaixo da mina. A versão estreita quebra os selos e o texto em mais linhas."""
+    W = M.COLUNAS * MINA_B if largo else 340
+    selos = [(('blocos minerados', 'blocks mined')[l], estado['minerados'], '#7cd64a'),
+             (('diamantes', 'diamonds')[l], estado['diamantes'], '#5fe3e0'),
+             (('mundo nº', 'world #')[l], estado['mundo'], '#e0b040')]
+    cw = 7.2  # largura de um caractere da fonte mono em 12px
+    larguras = [(len(r) * cw + 16, len(str(n)) * cw + 16) for r, n, _ in selos]
+    # selos em linhas que cabem na largura
+    filas, fila, w = [], [], 0
+    for k, (a, b) in enumerate(larguras):
+        if fila and w + 8 + a + b > W - 20:
+            filas.append(fila)
+            fila, w = [], 0
+        w += (8 if fila else 0) + a + b
+        fila.append(k)
+    filas.append(fila)
+    o = []
+    for f_i, fila in enumerate(filas):
+        total = sum(larguras[k][0] + larguras[k][1] for k in fila) + 8 * (len(fila) - 1)
+        x, y = (W - total) / 2, 10 + f_i * 28
+        for k in fila:
+            (rot, num, cor), (a, b) = selos[k], larguras[k]
+            o.append(f'<rect x="{x:.1f}" y="{y}" width="{a:.1f}" height="22" fill="#3a3a44"/><rect x="{x + a:.1f}" y="{y}" width="{b:.1f}" height="22" fill="{cor}"/>'
+                     f'<text x="{x + 8:.1f}" y="{y + 15}" font-family="{MONO}" font-size="12" fill="#fff">{esc(rot)}</text>'
+                     f'<text x="{x + a + 8:.1f}" y="{y + 15}" font-family="{MONO}" font-size="12" fill="#111">{num}</text>')
+            x += a + b + 8
+    y_txt = 10 + len(filas) * 28 + 14
+    linhas = []
+    melhores = M.top(estado)
+    if melhores:
+        nomes = ' · '.join(f'@{esc(n)} ({q})' for n, q in melhores)
+        linhas.append(f'{("Top mineradores", "Top miners")[l]}: {nomes}')
+    else:
+        linhas.append(('Ninguém minerou ainda: a primeira picareta é sua.', 'Nobody has mined yet: the first pickaxe is yours.')[l])
+    u = estado.get('ultimo')
+    if u:
+        achou = (f'achou {M.NOMES[u["item"]][0]}' if u['item'] else f'quebrou {M.CAMADA[u["linha"]][0]}',
+                 f'found {M.NOMES[u["item"]][1]}' if u['item'] else f'broke {M.CAMADA[u["linha"]][1]}')[l]
+        linhas.append((f'Último bloco: @{esc(u["login"])} {achou} na coluna {u["coluna"] + 1}',
+                       f'Last block: @{esc(u["login"])} {achou} in column {u["coluna"] + 1}')[l])
+    d = estado.get('ultimo_diamante')
+    if d:
+        linhas.append((f'Último diamante: @{esc(d["login"])}, no mundo {d["mundo"]}', f'Last diamond: @{esc(d["login"])}, in world {d["mundo"]}')[l])
+    quebradas = []
+    for i, t in enumerate(linhas):
+        for pedaco in quebra_rica(t, W - 24, 12.5):
+            quebradas.append((' '.join(''.join(x for x, _ in pal) for pal in pedaco), i == 0))
+    H = y_txt + (len(quebradas) - 1) * 18 + 14
+    fundo = (f'<rect width="{W}" height="{H}" fill="#1b1820"/><rect width="{W}" height="3" fill="#3b3446"/><rect width="3" height="{H}" fill="#3b3446"/>'
+             f'<rect y="{H - 3}" width="{W}" height="3" fill="#0b0a0e"/><rect x="{W - 3}" width="3" height="{H}" fill="#0b0a0e"/>')
+    for i, (t, primeira) in enumerate(quebradas):
+        o.append(f'<text x="{W / 2}" y="{y_txt + i * 18}" font-family="{SANS}" font-size="12.5" fill="{"#f4efe2" if primeira else "#b5aec4"}" text-anchor="middle">{t}</text>')
+    return svg(W, H, fundo + ''.join(o))
 
-    for lr in range(LIN):
-        for c in range(COLS):
-            x, y = 3 + c * B, 3 + lr * B
-            feito = lr > 0 and r() < .28
-            if feito:
-                o.append(f'<rect x="{x}" y="{y}" width="{B}" height="{B}" fill="#1a1720"/>')
-                o.append(item(_sorteio(r()), x, y, (c * 0.37 + lr * 0.21) % 1.6))
-            else:
-                cheios.append((lr, c, x, y, bloco(lr, x, y)))
-    # alguns blocos são minerados em sequência, e o mundo recomeça no fim do ciclo
-    ra = rng(77)
-    alvos = []
-    candidatos = [b for b in cheios if b[0] > 0]
-    while len(alvos) < 6 and candidatos:
-        alvos.append(candidatos.pop(math.floor(ra() * len(candidatos))))
-    ciclo = 18.0
-    ids_alvo = {(a[0], a[1]) for a in alvos}
-    for lr, c, x, y, svgb in cheios:
-        if (lr, c) not in ids_alvo:
-            o.append(svgb)
-    sorteados = ['carvao', 'ferro', 'carvao', 'ouro', 'ferro', 'diamante']
-    for k, (lr, c, x, y, svgb) in enumerate(alvos):
-        t0 = 1.0 + k * 2.6
-        a, b = t0 / ciclo, (t0 + .6) / ciclo
-        fim = (ciclo - .4) / ciclo
-        o.append(f'<rect x="{x}" y="{y}" width="{B}" height="{B}" fill="#1a1720"/>')
-        o.append(f'<g opacity="0">{item(sorteados[k % len(sorteados)], x, y, 0)}'
-                 f'<animate attributeName="opacity" values="0;1;0" keyTimes="0;{b:.4f};{fim:.4f}" calcMode="discrete" dur="{ciclo}s" repeatCount="indefinite"/></g>')
-        o.append(f'<g>{svgb}<rect x="{x}" y="{y}" width="{B}" height="{B}" fill="url(#racha)" opacity="0">'
-                 f'<animate attributeName="opacity" values="0;.35;.7;1;0" keyTimes="0;{a:.4f};{a + .2 / ciclo:.4f};{a + .4 / ciclo:.4f};{b:.4f}" calcMode="discrete" dur="{ciclo}s" repeatCount="indefinite"/></rect>'
-                 f'<animate attributeName="opacity" values="1;0;1" keyTimes="0;{b:.4f};{fim:.4f}" calcMode="discrete" dur="{ciclo}s" repeatCount="indefinite"/></g>')
-    return svg(W, H, ''.join(o), defs=defs)
+
+# ---------------------------------------------------------------- modos de jogo, mais no baú e regras
+
+def modo(titulo, sub, largo):
+    """Botão cinza de um modo de jogo; vai dentro do <summary>. A versão estreita põe o subtítulo embaixo."""
+    W, H = (860, 40) if largo else (420, 54)
+    o = [f'<rect width="{W}" height="{H}" fill="#000"/><rect x="2" y="2" width="{W - 4}" height="{H - 4}" fill="#7a7a7a"/>',
+         f'<rect x="2" y="2" width="{W - 4}" height="2" fill="#aaa"/><rect x="2" y="2" width="2" height="{H - 4}" fill="#aaa"/>',
+         f'<rect x="2" y="{H - 5}" width="{W - 4}" height="3" fill="#555"/><rect x="{W - 4}" y="2" width="2" height="{H - 4}" fill="#555"/>']
+
+    def txt(x, y, t, tam, ancora='start', op=1):
+        return (f'<text x="{x + 2}" y="{y + 2}" font-size="{tam}" fill="#3f3f3f" text-anchor="{ancora}" opacity="{op}">{esc(t)}</text>'
+                f'<text x="{x}" y="{y}" font-size="{tam}" fill="#fff" text-anchor="{ancora}" opacity="{op}">{esc(t)}</text>')
+
+    if largo:
+        o.append(txt(16, 25, titulo, 14) + txt(W - 16, 25, sub, 12, 'end', .88))
+    else:
+        o.append(txt(14, 23, titulo, 14) + txt(14, 42, sub, 11.5, 'start', .88))
+    return svg(W, H, f'<g font-family="{MONO}">{"".join(o)}</g>')
+
+
+def mais_no_bau(l, largo):
+    """Painel com os repositórios menores, em duas colunas (ou uma, na versão estreita)."""
+    W = 800 if largo else 420
+    cols = 2 if largo else 1
+    pad, gap, tam, ent = 14, 26, 13, 19
+    col_w = (W - 2 * pad - gap * (cols - 1)) / cols
+    itens = [f'**{nome[l]}** · {desc[l]}' for nome, desc, _ in D.MAIS_NO_BAU]
+    por_coluna = math.ceil(len(itens) / cols)
+    blocos, alturas = [], []
+    for k in range(cols):
+        y, g = 0, []
+        for item in itens[k * por_coluna:(k + 1) * por_coluna]:
+            linhas = quebra_rica(item, col_w - 18, tam)
+            g.append((y, linhas))
+            y += len(linhas) * ent + 6
+        blocos.append(g)
+        alturas.append(y)
+    y0 = 44
+    H = y0 + max(alturas) + 8
+    o = [f'<rect width="{W}" height="{H}" fill="#23202c"/><rect width="{W}" height="3" fill="#5a5a66"/><rect width="3" height="{H}" fill="#5a5a66"/>'
+         f'<rect y="{H - 3}" width="{W}" height="3" fill="#1c1c22"/><rect x="{W - 3}" width="3" height="{H}" fill="#1c1c22"/>',
+         f'<text x="{pad}" y="26" font-family="{MONO}" font-size="12" font-weight="700" fill="#f4efe2">{esc(("Mais no baú", "More in the chest")[l])}</text>']
+    for k, g in enumerate(blocos):
+        x = pad + k * (col_w + gap)
+        for y, linhas in g:
+            o.append(f'<rect x="{x + 4}" y="{y0 + y - 7}" width="4" height="4" fill="#b5aec4"/>')
+            o.append(texto_rico(linhas, x + 18, y0 + y, tam, ent, '#b5aec4', '#e6edf3'))
+    return svg(W, H, f'<g font-family="{SANS}">{"".join(o)}</g>')
+
+
+def _texto_regras(l, largura, x, y, tam=13, ent=20):
+    """Os dois parágrafos sobre DMN; devolve (svg, altura)."""
+    o, h = [], 0
+    for i, par in enumerate(D.DMN_TEXTO[l]):
+        linhas = quebra_rica(par, largura, tam)
+        o.append(texto_rico(linhas, x, y + h, tam, ent, '#d9d3e6', '#ffffff'))
+        h += len(linhas) * ent + (10 if i < len(D.DMN_TEXTO[l]) - 1 else 0)
+    return f'<g font-family="{SANS}">{"".join(o)}</g>', h - ent + tam
+
+
+def _mesa_em(l, x, y):
+    return mesa(l).replace('<svg ', f'<svg x="{x}" y="{y}" ', 1)
+
+
+def trabalho(l):
+    """Painel de "Como eu trabalho" no computador: o fluxo em cima, o texto das regras e a mesa embaixo, lado a lado."""
+    W, MW, MH = 900, 340, 182
+    corpo, defs = _redstone_corpo(l)
+    topo_regras = 244
+    tx, tw = 26, W - 26 - MW - 26 - 24
+    texto, th = _texto_regras(l, tw, tx, 0)
+    H = topo_regras + MH + 20
+    ty = topo_regras + (MH - th) / 2 + 13
+    texto = texto.replace('<g ', f'<g transform="translate(0 {ty:.1f})" ', 1)
+    return svg(W, H, _painel(W, H) + corpo + texto + _mesa_em(l, W - 26 - MW, topo_regras), defs=defs)
+
+
+def trabalho_estreito(l):
+    """No celular e no tablet: o fluxo em cima e, embaixo, o texto das regras e a mesa, empilhados."""
+    W, MW, MH = 420, 340, 182
+    corpo, defs = _redstone_corpo(l)
+    hr = 250 * W / 900
+    fluxo = f'<svg y="0" width="{W}" height="{hr:.1f}" viewBox="0 20 900 230">{corpo}</svg>'
+    topo = hr + 8
+    texto, th = _texto_regras(l, W - 36, 18, 0, tam=13.5, ent=21)
+    texto = texto.replace('<g ', f'<g transform="translate(0 {topo + 14:.1f})" ', 1)
+    H = topo + 14 + th + 18 + MH + 16
+    return svg(W, math.ceil(H), _painel(W, math.ceil(H)) + fluxo + texto + _mesa_em(l, (W - MW) / 2, topo + 14 + th + 18), defs=defs)
+
+
+def vazio():
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1" viewBox="0 0 1 1"/>'
 
 
 # ---------------------------------------------------------------- atividade
@@ -588,7 +751,7 @@ def atividade(l, d):
     ry = oy + 7 * (cs + gap) + 24
     H = ry + 40
     o = [_painel(W, H)]
-    st = [(_numero(d['total_geral'], l), (f'contribuições desde {d["desde"]}', f'contributions since {d["desde"]}')[l]),
+    st = [(_numero(d['total_ano'], l), ('contribuições no último ano', 'contributions in the last year')[l]),
           (str(d['seq_atual']), ('sequência atual (dias)', 'current streak (days)')[l]),
           (str(d['seq_maior']), ('maior sequência (dias)', 'longest streak (days)')[l])]
     partes = []

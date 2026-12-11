@@ -1,0 +1,61 @@
+name: Mina coletiva
+
+# Cada coluna da mina no README abre uma issue "mina: minerar coluna N" (ou "mine: dig column N").
+# Este workflow quebra o bloco, atualiza as imagens, responde na issue e fecha.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  minerar:
+    if: startsWith(github.event.issue.title, 'mina:') || startsWith(github.event.issue.title, 'mine:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      # os dados da issue entram só por variável de ambiente: o título é texto de quem abriu a issue
+      - name: Quebra o bloco e salva
+        env:
+          TITULO: ${{ github.event.issue.title }}
+          AUTOR: ${{ github.event.issue.user.login }}
+          AUTOR_TIPO: ${{ github.event.issue.user.type }}
+          NUMERO: ${{ github.event.issue.number }}
+          RESPOSTA: ${{ runner.temp }}/resposta.md
+          MOTIVO: ${{ runner.temp }}/motivo.txt
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # duas pessoas podem minerar ao mesmo tempo: se o envio falhar, pega a versão nova e minera de novo por cima dela
+          for tentativa in 1 2 3 4 5 6; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            python gerador/minerar.py
+            git add -- dados/mina.json img/mina img/pt/mina-placar.svg img/en/mina-placar.svg img/pt/mina-placar-estreito.svg img/en/mina-placar-estreito.svg img/vazio.svg README.md README.en.md
+            if git diff --cached --quiet; then
+              exit 0
+            fi
+            git commit -q -m "mina: bloco quebrado pela issue #$NUMERO"
+            if git push -q origin HEAD:main; then
+              exit 0
+            fi
+            sleep $((RANDOM % 6 + 2))
+          done
+          echo 'Não deu para salvar a mina depois de 6 tentativas.'
+          exit 1
+
+      - name: Responde e fecha a issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMERO: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$NUMERO" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/resposta.md"
+          gh issue close "$NUMERO" --repo "$GITHUB_REPOSITORY" --reason "$(cat "$RUNNER_TEMP/motivo.txt")"

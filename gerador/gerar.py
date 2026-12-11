@@ -12,15 +12,19 @@ import json
 import os
 import pathlib
 import sys
+import urllib.parse
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 import cenas  # noqa: E402
 import dados as D  # noqa: E402
+import mina as M  # noqa: E402
 from coleta import FUSO, coletar  # noqa: E402
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 PASTAS = ('pt', 'en')
+# abaixo disso o GitHub mostra o README estreito (celular e tablet): os painéis largos trocam pela versão empilhada
+ESTREITO = '(max-width: 1011px)'
 
 
 def gravar(caminho, texto):
@@ -36,10 +40,14 @@ def imagens(l, info, ceu):
     saida = {
         'topo': cenas.topo(l, ceu, info['repos_publicos']),
         'ficha': cenas.ficha(l, info['repos_publicos'], info['desde']),
+        'ficha-lado': cenas.ficha_lado(l, info['repos_publicos'], info['desde']),
+        'ficha-celular': cenas.ficha_celular(l, info['repos_publicos'], info['desde']),
         'inventario': cenas.inventario(l),
         'redstone': cenas.redstone(l),
-        'mesa': cenas.mesa(l),
-        'mina': cenas.mina(l),
+        'trabalho': cenas.trabalho(l),
+        'trabalho-estreito': cenas.trabalho_estreito(l),
+        'mais-no-bau': cenas.mais_no_bau(l, True),
+        'mais-no-bau-estreito': cenas.mais_no_bau(l, False),
         'atividade': cenas.atividade(l, info),
         'linguagens': cenas.linguagens(l, info),
         'caverna': cenas.caverna(l),
@@ -50,12 +58,33 @@ def imagens(l, info, ceu):
     }
     for i, f in enumerate(D.FAIXAS):
         saida[f'faixa-{f[0]}'] = cenas.faixa(i, l)
+    for i, (titulo, sub, _) in enumerate(D.MODOS, 1):
+        saida[f'modo-{i}'] = cenas.modo(titulo[l], sub[l], True)
+        saida[f'modo-{i}-estreito'] = cenas.modo(titulo[l], sub[l], False)
     for p_ in D.PROJETOS + D.FACULDADE + D.CODIGO_ABERTO:
         saida[f'cartao-{p_["id"]}'] = cenas.cartao(p_, l)
     mudou = 0
     for nome, conteudo in saida.items():
         mudou += gravar(RAIZ / 'img' / p / f'{nome}.svg', conteudo)
     return mudou
+
+
+def imagens_mina(estado):
+    """As 12 colunas da mina (iguais nos dois idiomas) e o placar de cada idioma."""
+    mudou = 0
+    for c in range(M.COLUNAS):
+        mudou += gravar(RAIZ / 'img' / 'mina' / f'coluna-{c + 1}.svg', cenas.mina_coluna(estado, c))
+    for l, p in enumerate(PASTAS):
+        mudou += gravar(RAIZ / 'img' / p / 'mina-placar.svg', cenas.mina_placar(estado, l))
+        mudou += gravar(RAIZ / 'img' / p / 'mina-placar-estreito.svg', cenas.mina_placar(estado, l, False))
+    mudou += gravar(RAIZ / 'img' / 'vazio.svg', cenas.vazio())
+    return mudou
+
+
+def link_mineracao(l, coluna):
+    titulo, corpo = D.MINA_ISSUE[l]
+    q = urllib.parse.urlencode({'title': titulo.format(n=coluna + 1), 'body': corpo.format(n=coluna + 1)}, quote_via=urllib.parse.quote)
+    return f'{D.REPO}/issues/new?{q}'
 
 
 def _alt(texto):
@@ -69,6 +98,12 @@ def readme(l):
     def img(nome, alt, largura=None, altura=None):
         tam = (f' width="{largura}"' if largura else '') + (f' height="{altura}"' if altura else '')
         return f'<img src="img/{p}/{nome}.svg"{tam} alt="{_alt(alt)}">'
+
+    def figura(src, alt, troca=None, media=ESTREITO, largura=None, align=None):
+        """<picture>: a imagem `troca` entra no lugar de `src` quando `media` vale. Imagem dentro de <picture> não vira link."""
+        fonte = f'<source media="{media}" srcset="{troca}">' if troca else ''
+        extra = (f' align="{align}"' if align else '') + (f' width="{largura}"' if largura else '')
+        return f'<picture>{fonte}<img{extra} src="{src}" alt="{_alt(alt)}"></picture>'
 
     def faixa(chave):
         f = next(x for x in D.FAIXAS if x[0] == chave)
@@ -93,15 +128,21 @@ def readme(l):
              f'<a href="{idioma}">{img("botao-idioma", t(("English", "Português")), altura=36)}</a>\n'
              '</p>')
 
-    L.append(faixa('ficha'))
     stats = '; '.join(f'{a[l]}: {b[l]}' for a, b in D.FICHA_STATS)
-    L.append(f'<p align="center">{img("ficha", t(("Ficha do jogador. ", "Player sheet. ")) + stats, 220)}</p>')
+    alt_ficha = t(("Ficha do jogador. ", "Player sheet. ")) + stats
+    # do tablet para cima a ficha flutua à esquerda, com o texto ao lado; no celular a faixa e a ficha viram uma imagem só,
+    # e a ficha flutuante vira um pixel vazio. A ficha fica depois de um <br>, dentro do parágrafo da faixa, para não empurrar o texto.
+    celular = '(max-width: 600px)'
+    faixa_ficha = figura(f'img/{p}/faixa-ficha.svg', t(('Ficha do jogador', 'Player sheet')), f'img/{p}/ficha-celular.svg', celular, largura='100%')
+    ficha_lado = figura(f'img/{p}/ficha-lado.svg', alt_ficha, 'img/vazio.svg', celular, align='left')
+    L.append(f'<p align="center">{faixa_ficha}<br>{ficha_lado}</p>')
     L += D.HISTORIA[l]
 
     L.append(faixa('modo'))
     L.append(t(D.MODO_CAP))
-    for titulo, sub, corpo in D.MODOS:
-        L.append(f'<details>\n<summary><b>{titulo[l]}</b> · {sub[l]}</summary>\n<br>\n\n{corpo[l]}\n\n</details>')
+    for i, (titulo, sub, corpo) in enumerate(D.MODOS, 1):
+        botao_modo = figura(f'img/{p}/modo-{i}.svg', f'{titulo[l]}: {sub[l]}', f'img/{p}/modo-{i}-estreito.svg', largura='94%')
+        L.append(f'<details>\n<summary>{botao_modo}</summary>\n<br>\n\n{corpo[l]}\n\n</details>')
 
     L.append(faixa('projetos'))
     L.append(cartoes(D.PROJETOS))
@@ -112,11 +153,9 @@ def readme(l):
 
     L.append(faixa('aberto'))
     L.append(cartoes(D.CODIGO_ABERTO))
-    mais = [f'**{t(("Mais no baú", "More in the chest"))}**', '']
-    for nome, desc, repos in D.MAIS_NO_BAU:
-        links = ' · '.join(f'[{r}]({D.gh(r)})' for r in repos)
-        mais.append(f'- **{nome[l]}** · {desc[l]} · {links}')
-    L.append('\n'.join(mais))
+    alt_mais = t(('Mais no baú: ', 'More in the chest: ')) + '; '.join(f'{n[l]}, {d[l]}' for n, d, _ in D.MAIS_NO_BAU)
+    painel = figura(f'img/{p}/mais-no-bau.svg', alt_mais, f'img/{p}/mais-no-bau-estreito.svg')
+    L.append(f'<p align="center"><a href="https://github.com/{D.USUARIO}?tab=repositories">{painel}</a></p>')
 
     L.append(faixa('inventario'))
     L.append(t(D.INVENTARIO_CAP))
@@ -134,14 +173,23 @@ def readme(l):
 
     L.append(faixa('trabalho'))
     L.append(t(D.TRABALHO_CAP))
-    L.append(f'<p align="center">{img("redstone", t(("Fluxo em BPMN: chegou demanda, entender, modelar, implementar, testar em homologação, aprovado? Se sim, publicar; se não, ajustar e voltar.", "BPMN workflow: request arrives, understand, model, build, test on staging, approved? If yes, release; if not, fix and loop back.")), "100%")}</p>')
-    L += D.DMN_TEXTO[l]
-    L.append(f'<p align="center">{img("mesa", t(("Tabela DMN como mesa de trabalho: muda sempre e o negócio mantém, vai para DMN; muda e a TI mantém, vai para configuração; não muda, fica no código.", "DMN table as a crafting table: changes often and the business owns it, goes to DMN; IT owns it, goes to configuration; rarely changes, stays in code.")), 340)}</p>')
+    alt_fluxo = t(("Fluxo em BPMN: chegou demanda, entender, modelar, implementar, testar em homologação, aprovado? Se sim, publicar; se não, ajustar e voltar. ",
+                   "BPMN workflow: request arrives, understand, model, build, test on staging, approved? If yes, release; if not, fix and loop back. "))
+    alt_regras = ' '.join(D.DMN_TEXTO[l])
+    L.append(f'<p align="center">{figura(f"img/{p}/trabalho.svg", alt_fluxo + alt_regras, f"img/{p}/trabalho-estreito.svg")}</p>')
 
     L.append(faixa('mina'))
     L.append(t(D.MINA_CAP))
+    estado = M.carregar()
+    v = M.versao(estado)
+    # 12 colunas lado a lado, sem espaço entre elas: cada uma abre a issue que minera o bloco de cima
+    colunas = ''.join(f'<a href="{link_mineracao(l, c)}"><img src="img/mina/coluna-{c + 1}.svg?v={v}" width="5.2%" '
+                      f'alt="{t(("Minerar a coluna", "Mine column"))} {c + 1}"></a>' for c in range(M.COLUNAS))
+    L.append(f'<p align="center">{colunas}</p>')
+    alt_placar = t((f'Blocos minerados: {estado["minerados"]}; diamantes: {estado["diamantes"]}; mundo nº {estado["mundo"]}',
+                    f'Blocks mined: {estado["minerados"]}; diamonds: {estado["diamantes"]}; world #{estado["mundo"]}'))
+    L.append(f'<p align="center">{figura(f"img/{p}/mina-placar.svg?v={v}", alt_placar, f"img/{p}/mina-placar-estreito.svg?v={v}", "(max-width: 600px)")}</p>')
     contador = (f'https://komarev.com/ghpvc/?username={D.USUARIO}&label={t(D.CONTADOR_ROTULO)}&color=7cd64a&style=flat-square')
-    L.append(f'<p align="center">{img("mina", t(("Mina de blocos sendo minerada", "A block mine being mined")))}</p>')
     L.append(f'<p align="center"><img src="{contador}" alt="{t(("Contador de visitas", "Visit counter"))}"></p>')
 
     L.append(faixa('atividade'))
@@ -172,6 +220,7 @@ def main():
     hora = a.hora if a.hora is not None else datetime.datetime.now(FUSO).hour
     ceu = cenas.periodo(hora)
     mudou = sum(imagens(l, info, ceu) for l in (0, 1))
+    mudou += imagens_mina(M.carregar())
     mudou += gravar(RAIZ / 'README.md', readme(0))
     mudou += gravar(RAIZ / 'README.en.md', readme(1))
     print(f'céu: {ceu} · arquivos alterados: {mudou}')
