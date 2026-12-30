@@ -169,7 +169,7 @@ def readme(l):
         grupos.setdefault(juntar.get(cat, cat), []).append(nome)
     lista = [f'- **{t(("Na mão", "Hotbar"))}:** ' + ', '.join(i['nome'] for i in D.NA_MAO)]
     lista += [f'- **{cat[0].upper() + cat[1:]}:** ' + ', '.join(nomes) for cat, nomes in grupos.items()]
-    L.append(f'<details>\n<summary>{t(("Ver os nomes dos itens", "See the item names"))}</summary>\n<br>\n\n' + '\n'.join(lista) + '\n\n</details>')
+    L.append(f'<details open>\n<summary>{t(("Todas as tecnologias, por nome", "Every technology, by name"))}</summary>\n<br>\n\n' + '\n'.join(lista) + '\n\n</details>')
 
     L.append(faixa('trabalho'))
     L.append(t(D.TRABALHO_CAP))

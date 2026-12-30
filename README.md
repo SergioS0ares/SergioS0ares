@@ -106,12 +106,18 @@ Da Engenharia de Software: do primeiro projeto, um jogo da velha, até os projet
 <a href="https://github.com/SergioS0ares/camunda-modeler-plugin-16-colors"><img src="img/pt/cartao-paleta.svg" width="264" alt="Paleta 16 cores: Plugin do Camunda Modeler: 16 cores no pincel em vez de 6."></a>
 <a href="https://github.com/SergioS0ares/FinancIA"><img src="img/pt/cartao-moeda.svg" width="264" alt="FinancIA: Lê o print do extrato bancário com Gemini e organiza seus gastos."></a>
 <a href="https://github.com/SergioS0ares/barber-sheet-generator"><img src="img/pt/cartao-tesoura.svg" width="264" alt="Planilha de barbearia: Gera a planilha financeira do mês, com abas por dia e cálculo de lucro."></a>
+<a href="https://github.com/SergioS0ares/bedrock-palco"><img src="img/pt/cartao-palco.svg" width="264" alt="Palco Bedrock: Fotografa e testa animações e partículas de addons sem abrir o Minecraft."></a>
+<a href="https://github.com/SergioS0ares/bedrock-mobs"><img src="img/pt/cartao-mobs.svg" width="264" alt="Mobs 3D: 44 mobs para Minecraft Bedrock, com modelo, pintura e animações feitos em código."></a>
+<a href="https://github.com/SergioS0ares/bedrock-bichos"><img src="img/pt/cartao-pato.svg" width="264" alt="Bichos: Addon de Minecraft com patos, gansos, ovos de ouro e um pato de cartola."></a>
 <a href="https://github.com/SergioS0ares/verificacao-facial"><img src="img/pt/cartao-rosto.svg" width="264" alt="Verificação facial: Compara dois rostos pela distância entre vetores."></a>
 <a href="https://github.com/SergioS0ares/atividade-tecnologias-emergentes-yolo"><img src="img/pt/cartao-olho.svg" width="264" alt="Contagem com YOLO: Detecta e conta pessoas, cães e gatos em foto e vídeo."></a>
 <a href="https://github.com/SergioS0ares/chatbot-especialista-em-games-gemini"><img src="img/pt/cartao-balao.svg" width="264" alt="Mestre dos Games: Chatbot que só fala de videogame, feito com a API do Gemini."></a>
+<a href="https://github.com/SergioS0ares/meu-portifolio-angular"><img src="img/pt/cartao-janela.svg" width="264" alt="Meu portfólio: Página única em português e inglês, com experiência e projetos. Está no ar."></a>
+<a href="https://github.com/SergioS0ares/lista-de-tarefas-angular"><img src="img/pt/cartao-lista.svg" width="264" alt="Lista de tarefas: Pendentes e concluídas, com filtros, guardadas no navegador."></a>
+<a href="https://github.com/SergioS0ares/Padroes-de-projeto-java"><img src="img/pt/cartao-pecas.svg" width="264" alt="Padrões de projeto: Singleton, Adapter, Iterator e outros, implementados em Java."></a>
 </p>
 
-<p align="center"><a href="https://github.com/SergioS0ares?tab=repositories"><picture><source media="(max-width: 1011px)" srcset="img/pt/mais-no-bau-estreito.svg"><img src="img/pt/mais-no-bau.svg" alt="Mais no baú: Spring e Angular Segurança, papéis de acesso com Spring Security e guards; Padrões de projeto em Java, Singleton, Adapter, Iterator; MongoDB Atlas com Python, conexão e análise com Pandas; Aprendizado Angular, TypeScript e JavaScript, anotações e exemplos"></picture></a></p>
+<p align="center"><a href="https://github.com/SergioS0ares?tab=repositories"><picture><source media="(max-width: 1011px)" srcset="img/pt/mais-no-bau-estreito.svg"><img src="img/pt/mais-no-bau.svg" alt="Mais no baú: Spring e Angular Segurança, papéis de acesso com Spring Security e guards; API de controle financeiro, o back do controle financeiro, em Spring Boot com JPA; MongoDB Atlas com Python, conexão e análise com Pandas; Aprendizado Angular, TypeScript e JavaScript, anotações e exemplos"></picture></a></p>
 
 <p align="center"><img src="img/pt/faixa-inventario.svg" width="100%" alt="Inventário"></p>
 
@@ -119,20 +125,20 @@ Na barra de baixo, o que eu uso todo dia. No baú, tudo o que já usei: linguage
 
 <p align="center"><img src="img/pt/inventario.svg" alt="Inventário com as tecnologias que eu uso"></p>
 
-<details>
-<summary>Ver os nomes dos itens</summary>
+<details open>
+<summary>Todas as tecnologias, por nome</summary>
 <br>
 
 - **Na mão:** Java, Camunda, PrimeFaces / JSF, Python, Angular, TypeScript, Spring Boot, FastAPI, Git
 - **Linguagens:** JavaScript, Groovy
-- **Front:** HTML, CSS, Sass, React, Tailwind, RxJS, Vite, React Query
+- **Front:** HTML, CSS, Sass, React, Tailwind, RxJS, Vite, React Query, PrimeNG, Angular Material, NG-ZORRO (Ant Design), Bootstrap, Chart.js, Leaflet, Three.js, i18next, Thymeleaf
 - **Back:** Node.js, Express, Fastify, Prisma, Hibernate / JPA, Spring Security, JWT, Maven
-- **Dados:** MongoDB, PostgreSQL, MySQL, SQL, Redis, Mongoose, Pydantic, Zod, Pandas, NumPy
-- **Processos:** BPMN, DMN
-- **Ferramentas:** Swagger, Postman, Docker, GitHub Actions
-- **Teste e automação:** Puppeteer, Playwright, Vitest, Jest
-- **IA:** OpenAI, Gemini, Claude, LangChain, LangSmith, FLUX, OpenCV, YOLO
-- **APIs:** Google OAuth, Google Calendar, Google Classroom, Google Maps, APIs de imagem, reCAPTCHA, Cloudflare R2, Resend
+- **Dados:** MongoDB, PostgreSQL, MySQL, SQL, Redis, BullMQ, H2, Mongoose, Pydantic, Zod, Pandas, NumPy
+- **Processos:** BPMN, DMN, bpmn-js
+- **Ferramentas:** Swagger, Postman, Docker, Kubernetes, Nginx, GitHub, npm, Webpack, FFmpeg, GitHub Actions
+- **Teste e automação:** Puppeteer, Playwright, Vitest, Jest, JUnit, Mockito, pytest
+- **IA:** OpenAI, Gemini, Claude, Claude Code, Vertex AI, Mistral, Groq, LangChain, LangSmith, FLUX, OpenCV, YOLO
+- **APIs:** Google OAuth, Google Calendar, Google Classroom, Google Maps, APIs de imagem, reCAPTCHA, Cloudflare R2, Resend, SendGrid, Stripe
 
 </details>
 
